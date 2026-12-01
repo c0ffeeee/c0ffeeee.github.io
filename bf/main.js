@@ -1,10 +1,13 @@
 // WORK IN PROGRESS!!!!!!!!!!!!!!!!
 
+let bits = 8;
+
 document.getElementById("run").addEventListener("click",()=>{
   try{
     let t = Date.now();
     new Function(encode())();
     t = Date.now() - t;
+    o.value = out;
     document.getElementById("e").textContent = "Finished in " + t + " ms.";
   }catch(error){
     document.getElementById("e").textContent = "Error: " + error.message;
@@ -13,10 +16,6 @@ document.getElementById("run").addEventListener("click",()=>{
 
 function encode(){
   let code = document.getElementById("code").value.replace(/[^-+<>\[\].,]/g,"").replace(/[]/g,);
-  document.getElementById("stop-resume").disabled = false;
-  document.getElementById("stop-resume").textContent = "Stop";
-
-  let bits = 8;
   
   let t = [];
   let a = [];
@@ -87,7 +86,6 @@ function encode(){
       ec += "}";
     }
   }
-  ec += "o.value=out;";
   
   // ec = ec.replace(/while\(mem\[ptr\]\){([^}]+)mem\[ptr\]=0;}/,"if(mem[ptr]){$1;mem[ptr]=0;}"); // glitchy :(
   ec = ec.replace(/mem\[ptr\]=0;mem\[ptr\]\+=(-?\d*);/g,"mem[ptr]=$1;");
