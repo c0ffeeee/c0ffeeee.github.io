@@ -62,7 +62,7 @@ function encode(){
             b[p] = ( b[p] || 0 ) + t[j];
           }
         }
-        if( aj == "]" && b[0] == -1 ){
+        if( aj == "]" && b[0] == -1 && p == 0 ){
           for( let e of Object.entries(b) ){
             if( e[0] != "0" && e[1] != 0 ){
               ec += "mem[ptr+" + e[0] + "]+=mem[ptr]" + "*" + e[1] + ";";
