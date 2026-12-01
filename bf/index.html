@@ -45,7 +45,6 @@
         <br>
         <div class="buttons">
           <button id="run" type="button">Run</button>
-          <button id="stop-resume" type="button" disabled>Stop</button>
         </div>
       </div>
       <div class="column-group">
@@ -54,6 +53,15 @@
         <textarea id="output" readonly></textarea>
         <br>
         <p id="e"></p>
+      </div>
+      <div class="column-group">
+        <label>settings</label>
+        <p>cellsize</p>
+        <div class="buttons">
+          <input type="radio" name="test" value="8" onclick="bits=8;">8
+          <input type="radio" name="test" value="16" onclick="bits=16;">16
+          <input type="radio" name="test" value="32" onclick="bits=32;">32
+        </div>
       </div>
     </div>
   </body>
